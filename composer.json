@@ -1,0 +1,11 @@
+{
+    "name": "student/car-website",
+    "description": "Car website with OOP and Composer",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {}
+}

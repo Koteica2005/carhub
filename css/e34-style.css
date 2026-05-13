@@ -1,0 +1,574 @@
+ :root {
+     --bmw-blue: #0066ff;
+     --bmw-blue-light: #00d4ff;
+     --text-white: #ffffff;
+     --neon-pink: #ff006e;
+     --neon-purple: #a500ff;
+ }
+
+ body,
+ html {
+     height: 100%;
+     margin: 0;
+     padding: 0;
+     width: 100%;
+     min-height: 100vh;
+     font-family: 'Segoe UI', sans-serif;
+     color: var(--text-white);
+     overflow-x: hidden;
+ }
+
+ .main-background {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.85)),
+         url('../images/Fran.jpg') no-repeat center center;
+     background-size: cover;
+     z-index: -1;
+     animation: zoomEffect 25s infinite alternate ease-in-out;
+ }
+
+ .center-content {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     text-align: center;
+     padding: 60px 5%;
+     min-height: 100vh;
+ }
+
+ .e34-header h1 {
+     font-size: clamp(2.5rem, 8vw, 5.5rem);
+     margin: 10px 0 0 0;
+     text-transform: uppercase;
+     font-weight: 900;
+     letter-spacing: -2px;
+     background: linear-gradient(45deg, var(--bmw-blue), var(--bmw-blue-light), var(--neon-pink));
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+     animation: gradientFlow 3s ease infinite;
+ }
+
+ @keyframes gradientFlow {
+
+     0%,
+     100% {
+         filter: hue-rotate(0deg);
+     }
+
+     50% {
+         filter: hue-rotate(20deg);
+     }
+ }
+
+ .model-code {
+     color: var(--bmw-blue-light);
+     letter-spacing: 8px;
+     font-weight: bold;
+     font-size: 1rem;
+     display: block;
+     text-shadow: 0 0 20px var(--bmw-blue-light);
+     animation: pulse 2s ease-in-out infinite;
+ }
+
+ @keyframes pulse {
+
+     0%,
+     100% {
+         text-shadow: 0 0 20px var(--bmw-blue-light);
+     }
+
+     50% {
+         text-shadow: 0 0 40px var(--bmw-blue-light), 0 0 60px var(--neon-pink);
+     }
+ }
+
+ .main-car-image {
+     width: 100%;
+     max-width: 900px;
+     margin: 40px 0;
+     border-radius: 20px;
+     overflow: hidden;
+     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+     border: 2px solid rgba(0, 212, 255, 0.3);
+     animation: fadeInUp 1.2s ease-out;
+     position: relative;
+     transition: all 0.5s ease;
+     perspective: 1000px;
+ }
+
+ .main-car-image:hover {
+     transform: translateY(-10px) rotateX(3deg);
+     box-shadow: 0 30px 70px rgba(0, 212, 255, 0.4);
+     border-color: var(--neon-pink);
+ }
+
+ .main-car-image img {
+     width: 100%;
+     display: block;
+     transition: transform 0.8s ease;
+ }
+
+ .main-car-image:hover img {
+     transform: scale(1.05);
+ }
+
+ .stats-grid {
+     display: flex;
+     justify-content: center;
+     gap: 50px;
+     margin-bottom: 40px;
+ }
+
+ .stat-item {
+     padding: 20px 30px;
+     background: rgba(0, 102, 255, 0.1);
+     border: 1px solid rgba(0, 212, 255, 0.3);
+     border-radius: 15px;
+     transition: all 0.4s ease;
+     position: relative;
+     overflow: hidden;
+ }
+
+ .stat-item::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+     transition: left 0.5s ease;
+ }
+
+ .stat-item:hover::before {
+     left: 100%;
+ }
+
+ .stat-item:hover {
+     background: rgba(0, 102, 255, 0.2);
+     border-color: var(--bmw-blue-light);
+     box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+     transform: translateY(-10px);
+ }
+
+ .stat-item label {
+     color: #888;
+     font-size: 0.75rem;
+     text-transform: uppercase;
+     letter-spacing: 2px;
+ }
+
+ .stat-item span {
+     font-size: 1.5rem;
+     font-weight: bold;
+     display: block;
+     color: var(--bmw-blue-light);
+     text-shadow: 0 0 10px var(--bmw-blue-light);
+ }
+
+ /* ОПИС ТА ТЕГИ */
+ .info-section {
+     max-width: 700px;
+ }
+
+ .info-section p {
+     font-size: 1.15rem;
+     line-height: 1.7;
+     color: #ccc;
+     margin-bottom: 30px;
+ }
+
+ .feature-tags {
+     display: flex;
+     justify-content: center;
+     gap: 15px;
+     flex-wrap: wrap;
+ }
+
+ .tag {
+     padding: 10px 22px;
+     background: rgba(255, 255, 255, 0.08);
+     border: 1px solid rgba(0, 212, 255, 0.3);
+     border-radius: 50px;
+     font-size: 0.85rem;
+     transition: all 0.3s ease;
+     position: relative;
+     overflow: hidden;
+     cursor: pointer;
+ }
+
+ .tag::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+     transition: left 0.5s ease;
+ }
+
+ .tag:hover::before {
+     left: 100%;
+ }
+
+ .tag:hover {
+     background: rgba(0, 102, 255, 0.2);
+     border-color: var(--bmw-blue-light);
+     transform: translateY(-5px);
+     box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
+     text-shadow: 0 0 15px var(--bmw-blue-light);
+ }
+
+
+ @keyframes zoomEffect {
+     from {
+         transform: scale(1);
+     }
+
+     to {
+         transform: scale(1.1);
+     }
+ }
+
+ @keyframes fadeInUp {
+     from {
+         opacity: 0;
+         transform: translateY(40px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+
+ .photo-collage {
+     position: relative;
+     width: 500px;
+     height: 500px;
+     margin: 60px auto;
+ }
+
+ .circle-wrapper {
+     position: relative;
+     width: 100%;
+     height: 100%;
+     animation: rotateCircle 30s linear infinite;
+ }
+
+ .circle-wrapper img {
+     position: absolute;
+     width: 120px;
+     height: 120px;
+     border-radius: 50%;
+     object-fit: cover;
+     border: 3px solid rgba(255, 255, 255, 0.2);
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+     transition: 0.4s ease;
+ }
+
+ .circle-wrapper img:hover {
+     transform: scale(1.2);
+     border-color: var(--bmw-blue);
+ }
+
+ .circle-wrapper img:nth-child(1) {
+     top: 0;
+     left: 50%;
+     transform: translate(-50%, 0);
+ }
+
+ .circle-wrapper img:nth-child(2) {
+     top: 20%;
+     right: 0;
+ }
+
+ .circle-wrapper img:nth-child(3) {
+     bottom: 20%;
+     right: 0;
+ }
+
+ .circle-wrapper img:nth-child(4) {
+     bottom: 0;
+     left: 50%;
+     transform: translate(-50%, 0);
+ }
+
+ .circle-wrapper img:nth-child(5) {
+     bottom: 20%;
+     left: 0;
+ }
+
+ .circle-wrapper img:nth-child(6) {
+     top: 20%;
+     left: 0;
+ }
+
+ @keyframes rotateCircle {
+     from {
+         transform: rotate(0deg);
+     }
+
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ .side-content {
+     display: flex;
+     align-items: center;
+     gap: 50px;
+     max-width: 1100px;
+     margin: 80px 0;
+     text-align: left;
+ }
+
+ .text-block {
+     flex: 1;
+ }
+
+ .text-block h2 {
+     font-size: 3rem;
+     color: var(--bmw-blue);
+     margin-bottom: 20px;
+     text-transform: uppercase;
+     font-weight: 900;
+     text-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+     /* Додав ефект світіння тексту */
+     letter-spacing: 1px;
+ }
+
+ .image-grid {
+     flex: 1.2;
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 20px;
+ }
+
+ .grid-item {
+     border-radius: 12px;
+     overflow: hidden;
+     border: 2px solid rgba(0, 212, 255, 0.3);
+     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+     transition: all 0.5s ease;
+     display: flex;
+     background: #000;
+     cursor: pointer;
+     position: relative;
+ }
+
+ .grid-item::before {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(45deg, transparent 30%, rgba(0, 212, 255, 0.1) 50%, transparent 70%);
+     transform: translateX(-100%);
+     transition: transform 0.6s ease;
+     pointer-events: none;
+     z-index: 2;
+ }
+
+ .grid-item:hover::before {
+     transform: translateX(100%);
+ }
+
+ .grid-item img {
+     width: 100%;
+     height: auto;
+     display: block;
+     transition: transform 0.6s ease, filter 0.6s ease;
+     filter: brightness(0.9);
+ }
+
+ .grid-item:hover {
+     transform: translateY(-10px) scale(1.02);
+     border-color: var(--bmw-blue-light);
+     box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3);
+     z-index: 2;
+ }
+
+ .grid-item:hover img {
+     filter: brightness(1.1) contrast(1.1);
+     transform: scale(1.05);
+ }
+
+ .animate-on-scroll {
+     opacity: 0;
+     transform: translateY(30px);
+     transition: all 0.8s ease-out;
+ }
+
+ .animate-on-scroll.visible {
+     opacity: 1;
+     transform: translateY(0);
+ }
+
+ @media (max-width: 768px) {
+     .side-content {
+         flex-direction: column;
+         text-align: center;
+     }
+
+     .image-grid {
+         width: 100%;
+     }
+ }
+
+ @keyframes shimmer {
+     0% {
+         background-position: -1000px 0;
+     }
+
+     100% {
+         background-position: 1000px 0;
+     }
+ }
+
+ @keyframes glow {
+
+     0%,
+     100% {
+         text-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+     }
+
+     50% {
+         text-shadow: 0 0 20px rgba(0, 212, 255, 0.9), 0 0 30px rgba(255, 0, 110, 0.6);
+     }
+ }
+
+ @keyframes wave {
+
+     0%,
+     100% {
+         transform: translateY(0px);
+     }
+
+     50% {
+         transform: translateY(-10px);
+     }
+ }
+
+ .text-block h2 {
+     animation: slideInLeft 0.8s ease-out;
+ }
+
+ @keyframes slideInLeft {
+     from {
+         opacity: 0;
+         transform: translateX(-50px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateX(0);
+     }
+ }
+
+ @keyframes slideInRight {
+     from {
+         opacity: 0;
+         transform: translateX(50px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateX(0);
+     }
+ }
+
+ .e34-header {
+     animation: fadeInDown 1s ease-out;
+ }
+
+ @keyframes fadeInDown {
+     from {
+         opacity: 0;
+         transform: translateY(-30px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .tag {
+     position: relative;
+ }
+
+ .tag::after {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1), transparent);
+     border-radius: 50px;
+     opacity: 0;
+     transition: opacity 0.3s ease;
+ }
+
+ .tag:hover::after {
+     opacity: 1;
+ }
+
+ @keyframes countUp {
+     from {
+         opacity: 0;
+         transform: translateY(10px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .back-to-menu {
+     margin-top: 60px;
+     padding: 15px 40px;
+     font-size: 1rem;
+     font-weight: bold;
+     color: var(--text-white);
+     background: rgba(0, 102, 255, 0.15);
+     border: 2px solid var(--bmw-blue-light);
+     border-radius: 50px;
+     cursor: pointer;
+     transition: all 0.4s ease;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+     position: relative;
+     overflow: hidden;
+ }
+
+ .back-to-menu::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+     transition: left 0.6s ease;
+ }
+
+ .back-to-menu:hover::before {
+     left: 100%;
+ }
+
+ .back-to-menu:hover {
+     background: rgba(0, 102, 255, 0.25);
+     border-color: var(--neon-pink);
+     box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+     transform: translateY(-5px);
+     text-shadow: 0 0 10px var(--bmw-blue-light);
+ }
